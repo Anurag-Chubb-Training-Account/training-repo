@@ -1,0 +1,236 @@
+use ShoppingDB
+
+db.createCollection("products")
+
+db.products.insertMany([
+    {
+        productId: 101,
+        name: "Laptop",
+        category: "Electronics",
+        price: 65000,
+        stock: 15,
+        brand: "Dell",
+        features: ["SSD", "WiFi", "Bluetooth"]
+    },
+    {
+        productId: 102,
+        name: "Smartphone",
+        category: "Electronics",
+        price: 25000,
+        stock: 30,
+        brand: "Samsung",
+        features: ["5G", "Bluetooth", "Touchscreen"]
+    },
+    {
+        productId: 103,
+        name: "Headphones",
+        category: "Electronics",
+        price: 2500,
+        stock: 50,
+        brand: "Sony",
+        features: ["Wireless", "Bluetooth"]
+    },
+    {
+        productId: 104,
+        name: "Office Chair",
+        category: "Furniture",
+        price: 8500,
+        stock: 20,
+        brand: "Featherlite",
+        features: ["Adjustable", "Ergonomic"]
+    },
+    {
+        productId: 105,
+        name: "Study Table",
+        category: "Furniture",
+        price: 12000,
+        stock: 10,
+        brand: "IKEA",
+        features: ["Wooden", "Storage"]
+    },
+    {
+        productId: 106,
+        name: "Running Shoes",
+        category: "Sports",
+        price: 4500,
+        stock: 40,
+        brand: "Nike",
+        features: ["Lightweight", "Waterproof"]
+    },
+    {
+        productId: 107,
+        name: "Cricket Bat",
+        category: "Sports",
+        price: 3500,
+        stock: 25,
+        brand: "MRF",
+        features: ["Wooden", "Lightweight"]
+    },
+    {
+        productId: 108,
+        name: "Smart Watch",
+        category: "Electronics",
+        price: 8000,
+        stock: 35,
+        brand: "Samsung",
+        features: ["Bluetooth", "Waterproof", "Touchscreen"]
+    },
+    {
+        productId: 109,
+        name: "Backpack",
+        category: "Accessories",
+        price: 1800,
+        stock: 60,
+        brand: "Puma",
+        features: ["Waterproof", "Lightweight"]
+    },
+    {
+        productId: 110,
+        name: "Sunglasses",
+        category: "Accessories",
+        price: 3000,
+        stock: 45,
+        brand: "Ray-Ban",
+        features: ["UV Protection", "Lightweight"]
+    }
+])
+
+
+
+
+1)
+db.products.insertOne({
+    productId: 111,
+    name: "Keyboard",
+    category: "Electronics",
+    price: 2000,
+    stock: 25,
+    brand: "Logitech",
+    features: ["Wireless", "Bluetooth"]
+})
+
+
+
+2)
+db.products.find()
+
+
+
+3)
+db.products.find({ productId: 105 })
+
+
+
+4)
+db.products.find({ category: "Electronics" })
+
+
+5)
+db.products.find({ price: { $gt: 10000 } })
+
+
+6)
+db.products.find({
+    price: { $gte: 3000, $lte: 15000 }
+})
+
+
+7)
+db.products.find({
+    category: "Electronics",
+    stock: { $gt: 20 }
+})
+
+
+
+8)
+db.products.find({
+    category: { $in: ["Sports", "Furniture"] }
+})
+
+
+
+9)
+db.products.find({
+    features: "Bluetooth"
+})
+
+
+10)
+db.products.find(
+    {},
+    {
+        _id: 0,
+        name: 1,
+        brand: 1,
+        price: 1
+    }
+)
+
+
+
+11)
+db.products.find().sort({ price: -1 }).limit(3)
+
+
+
+12)
+db.products.countDocuments({ category: "Electronics" })
+
+
+
+13)
+db.products.updateOne(
+    { name: "Laptop" },
+    { $set: { price: 60000 } }
+)
+
+
+
+14)
+db.products.updateOne(
+    { name: "Smartphone" },
+    { $inc: { stock: 10 } }
+)
+
+
+
+15)
+db.products.updateMany(
+    { category: "Furniture" },
+    { $mul: { price: 1.15 } }
+)
+
+
+
+16)
+db.products.updateMany(
+    { category: "Electronics" },
+    { $set: { warranty: "2 Years" } }
+)
+
+
+
+17)
+db.products.updateOne(
+    { name: "Headphones" },
+    { $addToSet: { features: "Noise Cancellation" } }
+)
+
+
+
+18)
+db.products.updateOne(
+    { name: "Study Table" },
+    { $pull: { features: "Storage" } }
+)
+
+
+
+19)
+db.products.deleteOne({ productId: 110 })
+
+
+
+20)
+db.products.deleteMany({ category: "Sports" })
