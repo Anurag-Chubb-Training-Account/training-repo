@@ -1,0 +1,204 @@
+
+/* General Styling */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f0f3f8;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Main Container */
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    background-color: #f0f3f8;
+}
+
+/* Header Section */
+header {
+    background: linear-gradient(120deg, #172c5c, #4169e1);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin: 0 0 8px;
+    color: white;
+}
+
+.designation {
+    font-size: 17px;
+    margin: 5px 0;
+    color: white;
+}
+
+.experience {
+    font-size: 13px;
+    color: #dce5ff;
+    margin-top: 8px;
+}
+
+/* Navigation Bar */
+nav {
+    background-color: #202c40;
+    text-align: center;
+    padding: 14px 10px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #8db3ff;
+    text-decoration: underline;
+}
+
+/* Content Sections */
+section {
+    background-color: white;
+    margin: 18px auto;
+    padding: 22px;
+    width: 90%;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+}
+
+/* Section Headings */
+h2 {
+    color: #3159c9;
+    font-size: 21px;
+    margin-top: 0;
+    margin-bottom: 18px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #dce3f0;
+}
+
+h3 {
+    color: #263b65;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+/* Paragraphs */
+p {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+/* Technical Skills Grid */
+#skills ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+}
+
+#skills li {
+    background-color: #f0f4ff;
+    padding: 12px;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+    color: #304c91;
+    border: 1px solid #e0e8ff;
+}
+
+/* Professional Experience */
+.job {
+    margin-bottom: 22px;
+    padding-left: 15px;
+    border-left: 3px solid #4169e1;
+}
+
+.job p {
+    margin: 4px 0;
+}
+
+.job ul {
+    padding-left: 22px;
+    font-size: 14px;
+}
+
+/* Education and Certifications */
+#education p,
+#certifications li {
+    font-size: 14px;
+}
+
+/* Projects */
+#projects h3 {
+    margin-top: 15px;
+}
+
+/* Contact Section */
+.contact p {
+    margin: 10px 0;
+}
+
+a {
+    color: #3159c9;
+}
+
+/* Navigation Links Override */
+nav a {
+    color: white;
+}
+
+/* Footer */
+footer {
+    background-color: #202c40;
+    color: #dce5ff;
+    text-align: center;
+    padding: 15px;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+/* Responsive Design */
+@media (max-width: 650px) {
+    .container {
+        margin: 0;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px 7px;
+    }
+
+    section {
+        width: 95%;
+        padding: 16px;
+    }
+
+    #skills ul {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 400px) {
+    #skills ul {
+        grid-template-columns: 1fr;
+    }
+}
