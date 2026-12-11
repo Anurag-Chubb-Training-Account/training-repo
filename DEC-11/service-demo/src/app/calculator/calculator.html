@@ -1,0 +1,21 @@
+<h1>Calculator</h1>
+<button (click)="add()">Add</button>
+<button (click)="subtract()">Subtract</button>
+<button (click)="multiply()">Multiply</button>
+<button (click)="divide()">Divide</button>
+
+@if(flag === 0){
+    <p>Result: {{ calculatorService.result }}</p>
+}
+@else if(flag === 1){
+    <p>Result: 6 + 3 = {{ calculatorService.result }}</p>
+}
+@else if(flag === 2){
+    <p>Result: 6 - 3 = {{ calculatorService.result }}</p>
+}
+@else if(flag === 3){
+    <p>Result: 6 * 3 = {{ calculatorService.result }}</p>
+}
+@else if(flag === 4){
+    <p>Result: 6 / 3 = {{ calculatorService.result }}</p>
+}
