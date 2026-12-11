@@ -1,0 +1,18 @@
+<h3>Child Component - Update Marks</h3>
+
+<p>Mathematics: {{ maths }}</p>
+<button (click)="increaseMarks('maths')">+</button>
+<button (click)="decreaseMarks('maths')">-</button>
+
+<br>
+<p>Science: {{ science }}</p>
+<button (click)="increaseMarks('science')">+</button>
+<button (click)="decreaseMarks('science')">-</button>
+
+<br>
+<p>English: {{ english }}</p>
+<button (click)="increaseMarks('english')">+</button>
+<button (click)="decreaseMarks('english')">-</button>
+<br><br>
+
+<button (click) = "resetMarks()">Reset Marks</button>

@@ -1,0 +1,67 @@
+<h1>Product List</h1>
+
+<button (click) = "toggleProducts()">{{ showProducts  ? 'Hide Products' : 'Show Products' }}</button>
+
+<button (click)="clearProducts()">Clear Products</button>
+
+@if(showProducts){
+    <table>
+        <thead>
+            <tr>
+                <th>S. No.</th>
+                <th>ID</th>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Availability</th>
+                <th>Category Information</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @for(p of products; track p.id){
+                <tr>
+                    <td>{{ $index + 1 }}</td>
+                    <td>{{ p.id }}</td>
+                    <td>{{ p.product }}</td>
+                    <td>{{ p.price }}</td>
+                    <td>{{ p.stock }}</td>
+                    <td>
+                        @if(p.stock > 5){
+                            In Stock
+                        } @else if(p.stock > 0){
+                            Low Stock
+                        } @else {
+                            Out of Stock
+                        }
+                    </td>
+                    <td>
+                        @switch (p.category) {
+                            @case ('Electronics') {
+                            Electronic device with digital or powered functions.
+                            }
+                            @case ('Accessories') {
+                            Supplementary item used with another product.
+                            }
+                            @case ('Furniture') {
+                            Item used to furnish a room or workspace.
+                            }
+                            @default {
+                            No category information available.
+                            }
+                        }
+                    </td>
+                    <td>
+                        <button (click)="deleteProduct(p.id)">Delete</button>
+                    </td>
+                </tr>
+            }
+            @empty{
+                No Products Available
+            }
+        </tbody>
+    </table>
+}
+@else{
+    <p>Products are hidden</p>
+}

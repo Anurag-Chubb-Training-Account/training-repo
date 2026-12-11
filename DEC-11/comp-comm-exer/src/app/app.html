@@ -1,0 +1,11 @@
+<h1>Student Marks Management</h1>
+<h3>Parent Component - Result Summary</h3>
+
+<p>Student Name: {{ studentName }}</p>
+<p>Total Marks: {{ totalMarks }}</p>
+<p>Percentage: {{ percentage }}</p>
+<p>Result: {{ result }}</p>
+
+<app-update-marks 
+    (totalMarksChanged) = "updateTotalMarks($event)"
+></app-update-marks>
