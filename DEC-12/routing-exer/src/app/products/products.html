@@ -1,0 +1,22 @@
+<h1>Products</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for(p of products; track p.id){
+            <tr>
+                <td>{{p.id}}</td>
+                <td>{{p.product}}</td>
+                <td>{{p.price}}</td>
+                <td><a [routerLink]="['/products', p.id]">View Details</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

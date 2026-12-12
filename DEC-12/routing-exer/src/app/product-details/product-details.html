@@ -1,0 +1,9 @@
+<h1>Product Details</h1>
+@if (product; as p) {
+  <p>Product ID: {{ p.id }}</p>
+  <p>Name: {{ p.product }}</p>
+  <p>Price: {{ p.price }}</p>
+} @else {
+  <p>Product not found.</p>
+}
+<button (click)="goBack()">Go Back</button>
