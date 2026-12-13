@@ -1,0 +1,18 @@
+.wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: 24px; align-items: start; }
+.info { background: var(--header); color: #fff; border-radius: 16px; padding: 30px; }
+.info h1 { margin: 0 0 6px; }
+.info p { color: #cfe3e6; margin: 0 0 18px; }
+dt { color: var(--gold); font-weight: 700; margin-top: 14px; }
+dd { margin: 2px 0 0; }
+.form-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
+.field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 16px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+label { font-weight: 700; font-size: .9rem; }
+input, select, textarea { border: 1.5px solid var(--line); border-radius: 9px; padding: 10px 12px; font: inherit; background: #fff; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--header); box-shadow: 0 0 0 3px rgba(13,59,70,.15); }
+input.ng-invalid.ng-touched, select.ng-invalid.ng-touched, textarea.ng-invalid.ng-touched { border-color: var(--danger); }
+.err { color: var(--danger); font-size: .82rem; }
+.thanks { text-align: center; padding: 30px 10px; }
+.tick { width: 60px; height: 60px; border-radius: 50%; background: var(--ok); color: #fff; font-size: 2rem; display: grid; place-items: center; margin: 0 auto 12px; }
+.thanks p { color: var(--muted); margin-bottom: 20px; }
+@media (max-width: 800px) { .wrap, .row { grid-template-columns: 1fr; } }

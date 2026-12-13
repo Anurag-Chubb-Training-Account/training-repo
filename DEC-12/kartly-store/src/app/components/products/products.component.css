@@ -1,0 +1,16 @@
+.layout { display: grid; grid-template-columns: 210px 1fr; gap: 24px; align-items: start; }
+aside { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 2px; position: sticky; top: 90px; }
+aside h2 { font-size: 1rem; margin: 0 0 8px; }
+aside a { text-decoration: none; padding: 8px 10px; border-radius: 8px; font-size: .92rem; color: var(--muted); font-weight: 600; }
+aside a:hover { background: var(--bg); }
+aside a.on { background: var(--header); color: #fff; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.summary { margin: 0; color: var(--muted); }
+.summary b { color: var(--ink); }
+label { font-size: .9rem; color: var(--muted); font-weight: 600; }
+select { margin-left: 6px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); font: inherit; background: #fff; }
+.empty { background: var(--surface); border: 1px dashed var(--line); border-radius: 16px; text-align: center; padding: 56px 20px; }
+.empty .big { font-size: 3rem; }
+.empty h2 { margin: 8px 0; }
+.empty p { color: var(--muted); max-width: 44ch; margin: 0 auto 20px; }
+@media (max-width: 800px) { .layout { grid-template-columns: 1fr; } aside { position: static; flex-direction: row; flex-wrap: wrap; } aside h2 { width: 100%; } }

@@ -1,0 +1,6 @@
+.search { display: flex; width: 100%; background: #fff; border-radius: 10px; overflow: hidden; }
+input { flex: 1; min-width: 0; border: 0; padding: 11px 14px; font: inherit; font-size: .95rem; color: var(--ink); }
+input:focus { outline: none; }
+.search:focus-within { box-shadow: 0 0 0 3px var(--gold); }
+button { border: 0; background: var(--gold); color: var(--ink); font: inherit; font-weight: 800; padding: 0 20px; cursor: pointer; }
+button:hover { background: #ffb300; }

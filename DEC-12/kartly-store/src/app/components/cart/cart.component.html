@@ -1,0 +1,46 @@
+<h1>Your cart</h1>
+
+@if (cart.items().length === 0) {
+  <div class="empty">
+    <div class="big">🛒</div>
+    <h2>Your cart is empty</h2>
+    <p>Add something you like and it will show up here.</p>
+    <a routerLink="/products" class="btn-primary">Browse products</a>
+  </div>
+} @else {
+  <div class="layout">
+    <section class="items">
+      @for (item of cart.items(); track item.product.id) {
+        <article class="item">
+          <div class="thumb" [style.background]="item.product.tint" aria-hidden="true">{{ item.product.icon }}</div>
+          <div class="meta">
+            <h3>{{ item.product.name }}</h3>
+            <p class="cat">{{ item.product.category }}</p>
+            <div class="qty">
+              <button type="button" (click)="cart.setQuantity(item.product.id, item.quantity - 1)" aria-label="Decrease quantity">−</button>
+              <span>{{ item.quantity }}</span>
+              <button type="button" (click)="cart.setQuantity(item.product.id, item.quantity + 1)" aria-label="Increase quantity">+</button>
+              <button type="button" class="remove" (click)="cart.remove(item.product.id)">Remove</button>
+            </div>
+          </div>
+          <div class="price">
+            <strong>{{ item.product.price * item.quantity | currency:'INR':'symbol':'1.0-0' }}</strong>
+            <small>{{ item.product.price | currency:'INR':'symbol':'1.0-0' }} each</small>
+          </div>
+        </article>
+      }
+    </section>
+
+    <aside class="summary">
+      <h2>Order summary</h2>
+      <dl>
+        <dt>Items ({{ cart.count() }})</dt><dd>{{ cart.subtotal() | currency:'INR':'symbol':'1.0-0' }}</dd>
+        <dt>Delivery</dt><dd>{{ cart.delivery() === 0 ? 'Free' : (cart.delivery() | currency:'INR':'symbol':'1.0-0') }}</dd>
+        <dt class="save">You save</dt><dd class="save">{{ cart.savings() | currency:'INR':'symbol':'1.0-0' }}</dd>
+        <dt class="total">Total</dt><dd class="total">{{ cart.total() | currency:'INR':'symbol':'1.0-0' }}</dd>
+      </dl>
+      <a routerLink="/payment" class="btn-primary block">Proceed to payment</a>
+      <button type="button" class="btn-ghost block" (click)="cart.clear()">Empty cart</button>
+    </aside>
+  </div>
+}

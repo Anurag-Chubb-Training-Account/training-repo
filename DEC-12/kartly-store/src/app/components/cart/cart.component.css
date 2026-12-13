@@ -1,0 +1,26 @@
+h1 { margin-top: 0; }
+.layout { display: grid; grid-template-columns: 1fr 330px; gap: 24px; align-items: start; }
+.items { display: flex; flex-direction: column; gap: 12px; }
+.item { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; grid-template-columns: 96px 1fr auto; gap: 16px; align-items: center; }
+.thumb { height: 96px; border-radius: 10px; display: grid; place-items: center; font-size: 2.6rem; }
+.meta h3 { margin: 0; font-size: 1rem; }
+.cat { margin: 2px 0 10px; color: var(--muted); font-size: .85rem; }
+.qty { display: flex; align-items: center; gap: 8px; }
+.qty button { width: 30px; height: 30px; border-radius: 8px; border: 1.5px solid var(--line); background: #fff; font-size: 1.1rem; cursor: pointer; }
+.qty button:hover { border-color: var(--ink); }
+.qty .remove { width: auto; padding: 0 10px; margin-left: 10px; font-size: .85rem; color: var(--danger); border: 0; background: transparent; font-weight: 700; }
+.qty span { min-width: 24px; text-align: center; font-weight: 700; }
+.price { text-align: right; display: flex; flex-direction: column; }
+.price strong { font-size: 1.15rem; }
+.price small { color: var(--muted); }
+.summary { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; position: sticky; top: 90px; }
+.summary h2 { margin: 0 0 12px; font-size: 1.1rem; }
+dl { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; margin: 0 0 18px; }
+dd { margin: 0; text-align: right; font-weight: 600; }
+.save { color: var(--ok); }
+.total { border-top: 1px solid var(--line); padding-top: 10px; font-size: 1.15rem; font-weight: 800; }
+.block { display: block; width: 100%; text-align: center; margin-bottom: 8px; }
+.empty { background: var(--surface); border: 1px dashed var(--line); border-radius: 16px; text-align: center; padding: 56px 20px; }
+.empty .big { font-size: 3rem; }
+.empty p { color: var(--muted); margin-bottom: 20px; }
+@media (max-width: 860px) { .layout { grid-template-columns: 1fr; } .item { grid-template-columns: 72px 1fr; } .thumb { height: 72px; font-size: 2rem; } .price { grid-column: 1 / -1; text-align: left; } }

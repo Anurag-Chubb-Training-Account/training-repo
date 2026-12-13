@@ -1,0 +1,17 @@
+<header class="bar">
+  <div class="inner">
+    <a routerLink="/" class="logo">kart<span>ly</span></a>
+    <nav aria-label="Main">
+      <a routerLink="/" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a routerLink="/products" routerLinkActive="on">Products</a>
+      <a routerLink="/about" routerLinkActive="on">About us</a>
+      <a routerLink="/contact" routerLinkActive="on">Contact us</a>
+    </nav>
+    <div class="search-slot"><app-search-box /></div>
+    <a routerLink="/cart" class="cart" aria-label="Cart">
+      <span class="ico">🛒</span>
+      <span>Cart</span>
+      @if (cart.count() > 0) { <b class="badge">{{ cart.count() }}</b> }
+    </a>
+  </div>
+</header>

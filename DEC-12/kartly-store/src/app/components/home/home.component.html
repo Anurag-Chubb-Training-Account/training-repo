@@ -1,0 +1,31 @@
+<section class="hero">
+  <div>
+    <h1>Big savings on things you use every day</h1>
+    <p>Electronics, fashion, home essentials, books and sports gear. Delivered free on orders above ₹499.</p>
+    <a routerLink="/products" class="btn-primary">Shop all products</a>
+  </div>
+  <div class="art" aria-hidden="true"><span>🎧</span><span>👟</span><span>☕</span><span>📚</span></div>
+</section>
+
+<section class="cats">
+  @for (c of categories; track c) {
+    <a class="cat" routerLink="/products" [queryParams]="{ category: c }">
+      <span>{{ catIcon(c) }}</span>
+      <b>{{ c }}</b>
+    </a>
+  }
+</section>
+
+<section>
+  <div class="head"><h2>Best deals today</h2><a routerLink="/products">See all</a></div>
+  <div class="grid">
+    @for (p of deals; track p.id) { <app-product-card [product]="p" /> }
+  </div>
+</section>
+
+<section>
+  <div class="head"><h2>Top rated by customers</h2><a routerLink="/products">See all</a></div>
+  <div class="grid">
+    @for (p of topRated; track p.id) { <app-product-card [product]="p" /> }
+  </div>
+</section>

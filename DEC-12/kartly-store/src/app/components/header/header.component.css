@@ -1,0 +1,13 @@
+.bar { background: var(--header); color: #fff; position: sticky; top: 0; z-index: 10; }
+.inner { max-width: 1240px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.logo { font-size: 1.7rem; font-weight: 800; text-decoration: none; letter-spacing: -.03em; }
+.logo span { color: var(--gold); }
+nav { display: flex; gap: 4px; }
+nav a { text-decoration: none; padding: 8px 12px; border-radius: 8px; font-weight: 600; font-size: .95rem; color: #cfe3e6; }
+nav a:hover { background: rgba(255,255,255,.1); color: #fff; }
+nav a.on { background: #fff; color: var(--header); }
+.search-slot { flex: 1; min-width: 220px; }
+.cart { display: flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 700; position: relative; padding: 6px 10px; border-radius: 8px; }
+.cart:hover { background: rgba(255,255,255,.1); }
+.badge { background: var(--accent); color: #fff; border-radius: 999px; font-size: .75rem; min-width: 22px; height: 22px; display: grid; place-items: center; padding: 0 6px; }
+@media (max-width: 860px) { .search-slot { order: 5; flex-basis: 100%; } }

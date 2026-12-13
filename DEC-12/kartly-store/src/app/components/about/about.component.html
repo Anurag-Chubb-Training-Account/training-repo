@@ -1,0 +1,25 @@
+<section class="intro">
+  <h1>We started Kartly to make everyday shopping simple</h1>
+  <p>Kartly is an online store founded in 2019 by a small team that was tired of confusing prices and slow delivery. Today we bring thousands of households their electronics, clothing, home essentials, books and sports gear, all in one cart.</p>
+  <p>This project is a demo storefront. The products and orders are fictional.</p>
+</section>
+
+<section class="facts">
+  @for (f of facts; track f.label) {
+    <div><strong>{{ f.value }}</strong><span>{{ f.label }}</span></div>
+  }
+</section>
+
+<section>
+  <h2>What we stand for</h2>
+  <div class="values">
+    @for (v of values; track v.title) {
+      <article><h3>{{ v.title }}</h3><p>{{ v.text }}</p></article>
+    }
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Have a question for the team?</h2>
+  <a routerLink="/contact" class="btn-primary">Contact us</a>
+</section>
