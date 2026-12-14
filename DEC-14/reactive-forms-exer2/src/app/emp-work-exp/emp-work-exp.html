@@ -1,0 +1,57 @@
+<h1>Employee Work Experience</h1>
+<form [formGroup]="empForm" (ngSubmit)="submit()">
+    <label>Employee Name</label>
+    <br>
+    <input formControlName="empName" name = "empName">
+    <br>
+    <br>
+
+    <label>Email</label>
+    <br>
+    <input formControlName="email" name="email">
+    <br>
+    <br>
+
+    <div formArrayName="workExp">
+        @for(exp of workExp.controls; track exp){
+            <fieldset [formGroupName]="$index">
+                <legend>Experience {{$index + 1}}</legend>
+                <label>Company Name</label>
+                <br>
+                <input formControlName="compName" name="compName">
+                <br>
+                <label>Designation</label>
+                <br>
+                <input formControlName="designation" name="designation">
+                <br>
+                <label>Years of Experience</label>
+                <br>
+                <input formControlName="years" name="years" type="number">
+                <br>
+                <label>Previous Salary</label>
+                <br>
+                <input formControlName="prevSal" name="prevSal" type="number">
+                <br>
+                <button (click) = "removeExp($index)">Remove</button>
+            </fieldset>
+        }
+        @empty{
+            <p>No work experience added yet.</p>
+        }
+    </div>
+
+    <button (click)="addExp()">Add Experience</button>
+    <h3>Total companies : {{workExp.length}}</h3>
+    <h3>Total experience : {{totalExp}}</h3>
+
+    <button type="submit" [disabled] = "empForm.invalid || workExp.length === 0">Submit</button>
+    <button (click)="reset()">Reset</button>
+</form>
+
+@if(submitted){
+    <h3 style="color: green;">Form submitted successfully!</h3>
+}
+
+<h3>Live form data</h3>
+<pre>{{ empForm.value | json }}</pre>
+
