@@ -1,0 +1,23 @@
+<fieldset>
+    <legend>Subscriber 1</legend>
+
+    <p>{{user1val() === null ? '-' : user1val()}}</p>
+    @if(user1Subscribed){
+      <button (click)="unsubscribeUser1()">Unsubscribe</button>
+    }
+    @else{
+      <button (click)="subscribeUser1()">Subscribe</button>
+    }
+</fieldset>
+
+<fieldset>
+    <legend>Subscriber 2</legend>
+
+    <p>{{user2val() === null ? '-' : user2val()}}</p>
+    @if(user2Subscribed){
+      <button (click)="unsubscribeUser2()">Unsubscribe</button>
+    }
+    @else{
+      <button (click)="subscribeUser2()">Subscribe</button>
+    }
+</fieldset>
