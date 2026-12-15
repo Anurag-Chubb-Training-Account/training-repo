@@ -1,0 +1,112 @@
+
+<div>
+
+    <h2>Shopping Cart</h2>
+
+    <div>
+        <p>Current Cart Count</p>
+
+        <h1>{{ cartCount$ | async }}</h1>
+
+        <button
+            type="button"
+            (click)="removeProduct()"
+            [disabled]="(cartCount$ | async) === 0">
+            - Remove
+        </button>
+
+        <button
+            type="button"
+            (click)="addProduct()">
+            + Add Product
+        </button>
+
+    </div>
+
+    <br>
+
+    <div>
+
+        <!-- Subscriber 1 -->
+
+        <fieldset>
+
+            <legend>Subscriber 1</legend>
+
+            <p>
+                {{ user1Subscribed ? 'Subscribed' : 'Not subscribed' }}
+            </p>
+
+            <h2>
+                {{ user1Value === null ? '—' : user1Value }}
+            </h2>
+
+            @if (!user1Subscribed) {
+
+                <button type="button" (click)="subscribeUser1()">
+                    Subscribe
+                </button>
+
+            } @else {
+
+                <button type="button" (click)="unsubscribeUser1()">
+                    Unsubscribe
+                </button>
+
+            }
+
+        </fieldset>
+
+        <br>
+
+        <!-- Subscriber 2 -->
+
+        <fieldset>
+
+            <legend>Subscriber 2</legend>
+
+            <p>
+                {{ user2Subscribed ? 'Subscribed' : 'Not subscribed' }}
+            </p>
+
+            <h2>
+                {{ user2Value === null ? '—' : user2Value }}
+            </h2>
+
+            @if (!user2Subscribed) {
+
+                <button type="button" (click)="subscribeUser2()">
+                    Subscribe
+                </button>
+
+            } @else {
+
+                <button type="button" (click)="unsubscribeUser2()">
+                    Unsubscribe
+                </button>
+
+            }
+
+        </fieldset>
+
+    </div>
+
+    <br>
+
+    <!-- Console Output -->
+
+    <div>
+
+        <h3>Console output</h3>
+
+        <pre>{{ logs.length ? logs.join('\n') : 'No subscriber output yet.' }}</pre>
+
+    </div>
+
+    <br>
+
+    <button type="button" (click)="resetDemo()">
+        Reset Demo
+    </button>
+
+</div>
