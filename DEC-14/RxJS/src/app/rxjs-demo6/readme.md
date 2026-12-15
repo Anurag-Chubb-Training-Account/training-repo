@@ -1,0 +1,336 @@
+# RxJS Observable with Subscription – Line-by-Line Explanation
+
+This code demonstrates how to create an Observable that continuously generates random temperature values every second and how to stop it using `unsubscribe()`.
+
+## 1. Import Statements
+
+```typescript
+import { Component } from '@angular/core';
+import { Observable, Subscription } from 'rxjs';
+```
+
+- `Component`: Imported from Angular core to create an Angular component.
+- `Observable`: Used to create an Observable that can emit multiple values over time.
+- `Subscription`: Represents the connection between an Observable and its subscriber. It allows us to stop listening to an Observable using `unsubscribe()`.
+
+## 2. Component Decorator
+
+```typescript
+@Component({
+  selector: 'app-rxjs-demo6',
+  imports: [],
+  templateUrl: './rxjs-demo6.html',
+  styleUrl: './rxjs-demo6.css'
+})
+```
+
+- `@Component`: Defines this class as an Angular component.
+- `selector`: Specifies the custom HTML tag used to display this component.
+- `imports`: Specifies the other components, directives or pipes required by this component.
+- `templateUrl`: Specifies the HTML file associated with the component.
+- `styleUrl`: Specifies the CSS file associated with the component.
+
+## 3. Component Class
+
+```typescript
+export class RxjsDemo6 {
+```
+
+- Defines a class named `RxjsDemo6`.
+- `export` allows this class to be used by other parts of the application.
+
+## 4. Declaring the Subscription
+
+```typescript
+subscription?: Subscription;
+```
+
+- Declares a variable named `subscription`.
+- Its type is `Subscription`, meaning it will store the subscription returned by `observable.subscribe()`.
+- `?` means that this variable is optional and may initially be `undefined`.
+- We use this variable later to unsubscribe from the Observable and stop receiving values.
+
+## 5. startObservable() Method
+
+```typescript
+startObservable() {
+```
+
+- Defines a method named `startObservable()`.
+- This method is responsible for creating and starting the temperature Observable.
+
+### Step 1: Stop the Previous Observable
+
+```typescript
+this.stopObservable();
+```
+
+- Calls the `stopObservable()` method before starting a new Observable.
+- This ensures that an already-running Observable is stopped before another one starts.
+- It prevents multiple timers from running simultaneously when the Start button is clicked repeatedly.
+
+## 6. Creating the Observable
+
+```typescript
+let observable = new Observable<number>(subscriber => {
+```
+
+- `let observable`: Declares a variable to store the Observable.
+- `new Observable<number>()`: Creates a new Observable that emits numeric values.
+- `subscriber`: An object provided by RxJS that allows us to send values and notifications to subscribers.
+- `=>`: Arrow function that defines the execution logic of the Observable.
+
+**Important:** The code inside the Observable callback executes only when someone subscribes to it. This is called Lazy Execution.
+
+## 7. Using setInterval()
+
+```typescript
+let timer = setInterval(() => {
+```
+
+- `setInterval()` is a JavaScript function that repeatedly executes a function after a specified time interval.
+- Here, it executes the arrow function repeatedly.
+- The returned timer ID is stored in the `timer` variable.
+- We will use this ID later to stop the interval using `clearInterval()`.
+
+## 8. Generating Random Temperature
+
+```typescript
+let temperature = Math.floor(Math.random() * 15) + 20;
+```
+
+This generates a random temperature between 20 and 34.
+
+Breaking it down:
+
+- `Math.random()` generates a random decimal between 0 (inclusive) and 1 (exclusive).
+- `Math.random() * 15` generates a decimal between 0 and 15.
+- `Math.floor()` removes the decimal part and rounds the value down to the nearest integer.
+- `+ 20` shifts the generated number into the range of 20 to 34.
+
+For example:
+
+| Random value | Generated temperature |
+|---|---:|
+| 0.1 | 21 |
+| 0.3 | 24 |
+| 0.6 | 29 |
+| 0.9 | 33 |
+
+## 9. Emitting the Temperature
+
+```typescript
+subscriber.next(temperature);
+```
+
+- `subscriber.next()` is used to emit a value from the Observable.
+- Here, it sends the generated temperature to the subscribers.
+- Every time `setInterval()` executes, a new temperature is generated and emitted.
+
+```typescript
+}, 1000);
+```
+
+- `1000` represents 1000 milliseconds (1 second).
+- Therefore, a new temperature is generated and emitted every second.
+
+## 10. Observable Cleanup Function
+
+```typescript
+return () => {
+    clearInterval(timer);
+    console.log('Sensor stopped');
+};
+```
+
+This is one of the most important parts of this code.
+
+**`return () => { ... }`**
+
+- Returns a cleanup function from the Observable.
+- RxJS executes this function when the subscription is cancelled using `unsubscribe()`.
+
+**`clearInterval(timer)`**
+
+- Stops the interval created by `setInterval()`.
+- It uses the timer ID stored in the `timer` variable.
+- After this executes, no more temperatures are generated by that interval.
+
+**`console.log('Sensor stopped')`**
+
+- Prints a message in the browser console when the Observable is stopped.
+
+This cleanup mechanism is called the **Observable Teardown Logic**.
+
+## 11. Subscribing to the Observable
+
+```typescript
+this.subscription = observable.subscribe({
+```
+
+- `observable.subscribe()` subscribes to the Observable and starts its execution.
+- It returns a Subscription object.
+- That Subscription object is stored in `this.subscription`.
+- We need this object later to stop the Observable.
+
+Here, we are using an object with three callback methods: `next`, `error` and `complete`.
+
+### A. next()
+
+```typescript
+next: temperature => {
+    console.log('Temperature:', temperature);
+},
+```
+
+- Executes whenever the Observable emits a new value using `subscriber.next()`.
+- `temperature` receives the emitted value.
+- `console.log()` displays the temperature in the browser console.
+
+Example output:
+
+```text
+Temperature: 25
+Temperature: 31
+Temperature: 22
+Temperature: 29
+```
+
+### B. error()
+
+```typescript
+error: err => {
+    console.log('Error:', err);
+},
+```
+
+- Executes if the Observable encounters an error and sends it using `subscriber.error()`.
+- `err` contains information about the error.
+- Here, it simply displays the error in the browser console.
+
+**Note:** Our current Observable does not call `subscriber.error()`, so this callback will not execute in the current example.
+
+### C. complete()
+
+```typescript
+complete: () => {
+    console.log('Completed');
+}
+```
+
+- Executes when the Observable finishes emitting values using `subscriber.complete()`.
+- It indicates that the Observable has finished its execution.
+
+**Note:** Our current Observable does not call `subscriber.complete()`, so this callback will not execute either.
+
+Also, calling `unsubscribe()` does not trigger the `complete()` callback.
+
+## 12. stopObservable() Method
+
+```typescript
+stopObservable() {
+
+    this.subscription?.unsubscribe();
+
+}
+```
+
+This method is responsible for stopping the Observable.
+
+**`this.subscription`**
+
+- Accesses the Subscription object stored when we subscribed to the Observable.
+
+**`?.` (Optional Chaining)**
+
+- Checks whether `this.subscription` exists before trying to call `unsubscribe()`.
+- If it is `undefined`, Angular does not attempt to call the method and no error occurs.
+
+**`unsubscribe()`**
+
+- Cancels the subscription.
+- Stops receiving further values from the Observable.
+- Triggers the cleanup function returned earlier.
+- As a result, `clearInterval(timer)` executes and the temperature generation stops.
+
+---
+
+## 13. Complete Execution Flow
+
+The execution takes place in the following order:
+
+**1. Click Start button**
+
+↓
+
+**2. Call `startObservable()`**
+
+↓
+
+**3. Stop any previously running Observable**
+
+↓
+
+**4. Create a new Observable**
+
+↓
+
+**5. Subscribe to the Observable**
+
+↓
+
+**6. Every 1 second:**
+- Generate a random temperature between 20 and 34.
+- Emit the temperature using `subscriber.next()`.
+
+↓
+
+**7. Subscriber receives and displays the temperature**
+
+↓
+
+**8. Click Stop button**
+
+↓
+
+**9. Call `stopObservable()`**
+
+↓
+
+**10. `unsubscribe()` is called**
+
+↓
+
+**11. Cleanup function executes:**
+- `clearInterval(timer)` stops the interval.
+- `Sensor stopped` is printed in the console.
+
+## 14. Important JavaScript Functions Used
+
+| Function | Purpose |
+|---|---|
+| `setInterval()` | Repeatedly executes a function after a specified interval. |
+| `clearInterval()` | Stops a previously created interval. |
+| `setTimeout()` | Executes a function once after a specified delay. |
+| `clearTimeout()` | Cancels a previously created timeout. |
+| `requestAnimationFrame()` | Schedules a function for the next browser animation frame. |
+| `cancelAnimationFrame()` | Cancels a scheduled animation frame. |
+
+## 15. Key Concepts to Remember
+
+| Concept | Meaning |
+|---|---|
+| `Observable` | A source that emits data over time. |
+| `Subscription` | Represents the connection to an Observable. |
+| `subscribe()` | Starts listening to an Observable. |
+| `subscriber.next()` | Sends a new value to subscribers. |
+| `subscriber.error()` | Sends an error notification. |
+| `subscriber.complete()` | Signals that the Observable has finished. |
+| `unsubscribe()` | Cancels the subscription. |
+| `setInterval()` | Repeats an operation at regular intervals. |
+| `clearInterval()` | Stops the repeated operation. |
+| Teardown Logic | Cleanup code executed when a subscription ends. |
+
+**Main takeaway:** This example demonstrates how an Observable can continuously emit data, how a Subscription manages that connection, and how `unsubscribe()` triggers cleanup logic to stop the temperature sensor.
+
+**Important:** This example uses `setInterval()` to generate values asynchronously. Unlike a synchronous Observable that emits all values immediately, this Observable keeps running until its subscription is cancelled or the Observable otherwise terminates.
