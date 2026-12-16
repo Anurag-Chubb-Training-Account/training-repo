@@ -1,0 +1,39 @@
+<h1>Angular HTTP Exercise</h1>
+<hr>
+<h2>Post Management</h2>
+<button (click) = "loadPosts()">Load Posts</button>
+<button (click) = "createPost()">Add Post</button>
+<button (click) = "getPostById(1)">Get Post 1</button>
+<button (click) = "getPostById(999)">Get Invalid Post</button>
+
+<p style="color: green;">{{ message() }}</p>
+
+<table border="1" cellpadding = "10">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>User Id</th>
+            <th>Title</th>
+            <th>Body</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for(p of posts(); track p.id){
+            <tr>
+                <td>{{p.id}}</td>
+                <td>{{p.userId}}</td>
+                <td>{{p.title}}</td>
+                <td>{{p.body}}</td>
+                <td>
+                    <button (click) = "updatePost(p)">Update</button>
+                    <button (click) = "updateTitle(p)">Update Title</button>
+                    <button (click) = "deletePost(p.id)">Delete</button>
+                </td>
+            </tr>
+        }
+        @empty{
+            <p>No posts to display</p>
+        }
+    </tbody>
+</table>
