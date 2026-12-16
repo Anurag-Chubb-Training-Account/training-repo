@@ -1,0 +1,29 @@
+<h2>Search User</h2>
+
+<button (click)="searchUser(1)">User 1</button>
+
+<button (click)="searchUser(2)">User 2</button>
+
+<button (click)="searchUser(3)">User 3</button>
+
+<button (click)="searchUser(4)">User 4</button>
+
+<hr>
+
+@if (user(); as selectedUser) {
+
+    <h3>User Details</h3>
+
+    <p>ID: {{ selectedUser.id }}</p>
+
+    <p>Name: {{ selectedUser.name }}</p>
+
+    <p>Email: {{ selectedUser.email }}</p>
+
+    <p>Phone: {{ selectedUser.phone }}</p>
+
+} @else {
+
+    <p>No user displayed.</p>
+
+}
