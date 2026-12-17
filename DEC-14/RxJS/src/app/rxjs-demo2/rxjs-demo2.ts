@@ -11,32 +11,32 @@ export class RxjsDemo2 {
 
   startObservable() {
 
-  let observable = new Observable<number>(subscriber => {
+    let observable = new Observable<number>(subscriber => {
 
-    subscriber.next(10);
-    subscriber.next(20);
-    subscriber.next(30);
+      subscriber.next(10);
+      subscriber.next(20);
+      subscriber.next(30);
 
-    subscriber.complete();
+      subscriber.complete();
 
-  });
+    });
 
-  observable.subscribe({
+    observable.subscribe({
 
-    next: value => {
-      console.log('Received:', value);
-    },
+      next: value => {
+        console.log('Received:', value);
+      },
 
-    error: err => {
-      console.log('Error:', err);
-    },
+      error: err => {
+        console.log('Error:', err);
+      },
 
-    complete: () => {
-      console.log('Execution completed');
-    }
+      complete: () => {
+        console.log('Execution completed');
+      }
 
-  });
-
-}
+    });
 
   }
+
+}
