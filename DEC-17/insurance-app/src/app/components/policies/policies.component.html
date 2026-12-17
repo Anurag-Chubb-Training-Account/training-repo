@@ -1,0 +1,22 @@
+<section class="container page">
+  <h1>Available insurance policies</h1>
+  <p class="intro">Select a policy to see what it covers, who can buy it and what is excluded.</p>
+
+  <div class="list">
+    @for (p of policies$ | async; track p.id) {
+      <article class="row">
+        <div class="info">
+          <span class="tag">{{ p.category }}</span>
+          <h2>{{ p.name }}</h2>
+          <p>{{ p.tagline }}</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Cover</dt><dd>{{ p.coverAmount | currency: 'INR' : 'symbol' : '1.0-0' }}</dd></div>
+          <div><dt>Premium</dt><dd>{{ p.monthlyPremium | currency: 'INR' : 'symbol' : '1.0-0' }}/month</dd></div>
+          <div><dt>Term</dt><dd>{{ p.termYears }} {{ p.termYears === 1 ? 'year' : 'years' }}</dd></div>
+        </dl>
+        <a class="btn" [routerLink]="['/policy-details', p.id]">View details</a>
+      </article>
+    }
+  </div>
+</section>

@@ -1,0 +1,40 @@
+<section class="container page">
+  <a routerLink="/policies" class="back">Back to all policies</a>
+
+  @if (policy$ | async; as p) {
+    <span class="tag">{{ p.category }}</span>
+    <h1>{{ p.name }}</h1>
+    <p class="lead">{{ p.description }}</p>
+
+    <dl class="summary">
+      <div><dt>Cover amount</dt><dd>{{ p.coverAmount | currency: 'INR' : 'symbol' : '1.0-0' }}</dd></div>
+      <div><dt>Monthly premium</dt><dd>{{ p.monthlyPremium | currency: 'INR' : 'symbol' : '1.0-0' }}</dd></div>
+      <div><dt>Policy term</dt><dd>{{ p.termYears }} {{ p.termYears === 1 ? 'year' : 'years' }}</dd></div>
+    </dl>
+
+    <div class="columns">
+      <div>
+        <h2>What you get</h2>
+        <ul>
+          @for (f of p.features; track f) {
+            <li>{{ f }}</li>
+          }
+        </ul>
+      </div>
+      <div>
+        <h2>Who can buy</h2>
+        <p>{{ p.eligibility }}</p>
+        <h2>Not covered</h2>
+        <ul class="muted">
+          @for (e of p.exclusions; track e) {
+            <li>{{ e }}</li>
+          }
+        </ul>
+      </div>
+    </div>
+  } @else {
+    <h1>Policy not found</h1>
+    <p>We could not find a policy with that ID. Choose one from the full list.</p>
+    <a routerLink="/policies" class="btn">View all policies</a>
+  }
+</section>

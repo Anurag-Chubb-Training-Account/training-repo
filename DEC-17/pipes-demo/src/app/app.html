@@ -1,0 +1,66 @@
+<h2>Angular Pipes Demonstration</h2>
+
+<p>Original Name: {{ name }}</p>
+
+<p>Uppercase: {{ name | uppercase }}</p>
+
+<p>Lowercase: {{ name | lowercase }}</p>
+
+<p>Titlecase: {{ name | titlecase }}</p>
+
+<p>Salary: {{ salary | currency:'INR' }}</p>
+
+<p>Joining Date: {{ joiningDate | date:'dd-MMM-yyyy' | uppercase }}</p>
+
+<p>Performance: {{ performance | percent }}</p>
+
+<p>Rating: {{ rating | number:'1.2-2' }}</p>
+
+<p>Short Name: {{ name | slice:0:5 }}</p>
+
+<pre>{{ employee | json }}</pre>
+
+<!-- This uses custom pipe -->
+<p>Policy Number: {{ policyNumber | mask }}</p>
+<p>Account Number: {{ accountNumber | mask:5 }}</p>
+<p>Mobile Number: {{ mobileNumber | mask:3 }}</p>
+
+<!-- What are Pipes in Angular?
+Pipes are used to transform and format data for display in HTML templates without changing the original value stored in the component.
+
+Syntax:
+{{ value | pipeName }}
+
+
+1. Number Pipe
+<p>Rating: {{ rating | number:'1.2-2' }}</p>
+
+
+The number pipe formats a number with a specified number of decimal places.
+
+Meaning of '1.2-2':
+- 1 – Minimum number of digits before the decimal point.
+- 2 – Minimum number of decimal places.
+- 2 – Maximum number of decimal places.
+Example:
+Original value	Output
+5	5.00
+5.6	5.60
+5.678	5.68
+2. Slice Pipe
+<p>Short Name: {{ name | slice:0:5 }}</p>
+
+
+The slice pipe extracts a portion of a string or array.
+
+Meaning of 0:5:
+- 0 – Starting index (included).
+- 5 – Ending index (excluded).
+Example:
+
+If name = "Angular":
+- Starting index = 0 (A)
+- Ending index = 5 (excluded)
+Output: Angul
+
+Remember: Pipes format or transform data only for display in the template; they do not modify the original variable. -->

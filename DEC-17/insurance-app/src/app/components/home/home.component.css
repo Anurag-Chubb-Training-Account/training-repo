@@ -1,0 +1,15 @@
+.hero { background: var(--brand); color: #fff; padding: 5rem 0 4.5rem; }
+.hero h1 { max-width: 20ch; }
+.lead { color: #c9d6ea; font-size: 1.2rem; }
+.actions { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.hero .btn { background: #fff; color: var(--brand); border-color: #fff; }
+.hero .btn:hover { background: var(--accent-soft); border-color: var(--accent-soft); }
+.hero .btn.ghost { background: transparent; color: #fff; border-color: #fff; }
+.hero .btn.ghost:hover { background: rgba(255,255,255,.12); }
+.featured { padding: 3rem 0 4rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem; display: flex; flex-direction: column; }
+.card p { flex: 1; color: var(--ink-soft); }
+.tag { align-self: flex-start; background: var(--accent-soft); color: #136b5d; font-weight: 600; font-size: .85rem; padding: .15rem .65rem; border-radius: 999px; margin-bottom: .8rem; }
+.price { font-weight: 700; font-size: 1.3rem; color: var(--ink) !important; flex: 0 !important; margin-bottom: .6rem; }
+.price small { font-weight: 400; font-size: .9rem; color: var(--ink-soft); }

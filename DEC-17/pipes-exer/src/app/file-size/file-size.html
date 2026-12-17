@@ -1,0 +1,16 @@
+<table border="1" cellpadding="5">
+  <thead>
+    <tr>
+      <th>File Size (bytes)</th>
+      <th>Formatted Size</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for(f of file; track f){
+      <tr>
+        <td>{{ f }}</td>
+        <td>{{ f | fileSize }}</td>
+      </tr>
+    }
+  </tbody>
+</table>

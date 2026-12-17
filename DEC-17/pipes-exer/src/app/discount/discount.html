@@ -1,0 +1,24 @@
+<table border="1" cellpadding="5">
+  <thead>
+    <tr>
+      <th>Price</th>
+      <th>Discount</th>
+      <th>Discounted Price</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for(d of arr; track d){
+      <tr>
+        <td>{{ d.price | currency : 'INR'}}</td>
+
+        @if(d.discount !== undefined){
+          <td>{{ d.discount / 100 | percent }}</td>
+          <td>{{ d.price | discount:d.discount | currency : 'INR'}}</td>
+        }@else{
+          <td>{{ 0.1 | percent }}</td>
+          <td>{{ d.price | discount | currency : 'INR'}}</td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>

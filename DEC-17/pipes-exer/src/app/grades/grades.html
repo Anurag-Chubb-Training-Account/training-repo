@@ -1,0 +1,16 @@
+<table border="1" cellpadding="5">
+  <thead>
+    <tr>
+      <th>Marks</th>
+      <th>Grade</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for(mark of marks; track mark){
+      <tr>
+        <td>{{ mark }}</td>
+        <td>{{ mark | grade }}</td>
+      </tr>
+    }
+  </tbody>
+</table>

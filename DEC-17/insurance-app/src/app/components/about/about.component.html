@@ -1,0 +1,30 @@
+@if (company$ | async; as c) {
+  <section class="container page">
+    <h1>About {{ c.name }}</h1>
+    <p class="lead">{{ c.mission }}</p>
+    <p>{{ c.story }} We have been serving customers since {{ c.founded }}.</p>
+
+    <dl class="stats">
+      @for (s of c.stats; track s.label) {
+        <div><dd>{{ s.value }}</dd><dt>{{ s.label }}</dt></div>
+      }
+    </dl>
+
+    <h2>What we stand for</h2>
+    <div class="values">
+      @for (v of c.values; track v.title) {
+        <div>
+          <h3>{{ v.title }}</h3>
+          <p>{{ v.text }}</p>
+        </div>
+      }
+    </div>
+
+    <h2>Contact us</h2>
+    <address>
+      <p>{{ c.contact.address }}</p>
+      <p>Email: <a [href]="'mailto:' + c.contact.email">{{ c.contact.email }}</a></p>
+      <p>Phone: {{ c.contact.phone }}</p>
+    </address>
+  </section>
+}

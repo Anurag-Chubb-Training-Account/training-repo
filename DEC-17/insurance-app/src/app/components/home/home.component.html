@@ -1,0 +1,25 @@
+<section class="hero">
+  <div class="container">
+    <h1>Insurance that is clear before you buy and quick when you claim.</h1>
+    <p class="lead">Compare health, life, motor, home and travel policies in one place and pick the cover that fits your family.</p>
+    <div class="actions">
+      <a routerLink="/policies" class="btn">Browse policies</a>
+      <a routerLink="/about" class="btn ghost">About SafeHarbor</a>
+    </div>
+  </div>
+</section>
+
+<section class="container featured">
+  <h2>Popular policies</h2>
+  <div class="grid">
+    @for (p of featured$ | async; track p.id) {
+      <article class="card">
+        <span class="tag">{{ p.category }}</span>
+        <h3>{{ p.name }}</h3>
+        <p>{{ p.tagline }}</p>
+        <p class="price">{{ p.monthlyPremium | currency: 'INR' : 'symbol' : '1.0-0' }} <small>per month</small></p>
+        <a [routerLink]="['/policy-details', p.id]">View details</a>
+      </article>
+    }
+  </div>
+</section>
