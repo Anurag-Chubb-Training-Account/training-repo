@@ -1,0 +1,19 @@
+<a routerLink="/employees"
+   [queryParams]="{ department: 'IT' }">
+   IT Employees
+</a>
+
+&nbsp;
+
+<a routerLink="/employees"
+   [queryParams]="{ department: 'HR' }">
+   HR Employees
+</a>
+
+<hr>
+
+<router-outlet></router-outlet>
+
+<h1>Company Portal</h1>
+
+<router-outlet></router-outlet>
