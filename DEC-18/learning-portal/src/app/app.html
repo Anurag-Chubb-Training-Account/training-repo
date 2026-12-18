@@ -1,0 +1,25 @@
+<h1>Learning Portal</h1>
+<nav>
+  <a routerLink="/">Home</a> | 
+  <a routerLink="/courses">Courses</a> |
+  <a routerLink="/dashboard">Dashboard</a> | 
+
+  @if(!isLoggedIn()){
+    <a routerLink="/login">Login</a> | 
+  }
+  @else{
+    <button (click)="logout()">Logout</button>
+  }
+</nav>
+<p>Current route: {{ currentRoute() }}</p>
+
+@if(isLoggedIn()){
+  <p>Logged in</p>
+}
+@else{
+  <p>Not logged in</p>
+}
+
+<hr>
+
+<router-outlet></router-outlet>
