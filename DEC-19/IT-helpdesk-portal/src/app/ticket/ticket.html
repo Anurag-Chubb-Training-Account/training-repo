@@ -1,0 +1,37 @@
+<h3>Support Tickets</h3>
+<label for="priority">Priority: </label>
+<select id="priority" name="priority" #priority (change)="selectedPriority.set(priority.value)">
+  <option value="all">All</option>
+  <option value="low">Low</option>
+  <option value="medium">Medium</option>
+  <option value="high">High</option>
+</select>
+
+<br>
+
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Issue</th>
+            <th>Department</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for(t of filteredTickets(); track t.id){
+            <tr>
+                <td>{{ t.id }}</td>
+                <td>{{ t.issue }}</td>
+                <td>{{ t.department }}</td>
+                <td>{{ t.priority }}</td>
+                <td>{{ t.status }}</td>
+                <td>
+                    <a [routerLink]="['/dashboard/tickets', t.id]">View Details</a>
+                </td>
+            </tr>
+        } 
+    </tbody>
+</table>

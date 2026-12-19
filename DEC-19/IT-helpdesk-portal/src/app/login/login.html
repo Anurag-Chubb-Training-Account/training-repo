@@ -1,0 +1,20 @@
+<h2>Login</h2>
+
+<label for="name">Username: </label>
+<input type="text" id="name" name="name" #username>
+<br>
+<br>
+<label for="password">Password: </label>
+<input type="password" id="password" name="password" #password>
+<br>
+<button (click)="login(username.value, password.value)">Login</button>
+<br>
+<br>
+
+<p style="color: red;">{{ errormsg() }}</p>
+
+<hr>
+<p>Demonstration (simulated roles):</p>
+<button (click)="login('emilys', 'emilyspass')">Login as Admin</button>
+&nbsp;
+<button (click)="login('averyp', 'averyppass')">Login as User</button>

@@ -1,0 +1,19 @@
+<h3>Ticket Details</h3>
+@if(ticket(); as t){
+  <p><strong>ID:</strong> {{ t.id }}</p>
+  <p><strong>Issue:</strong> {{ t.issue }}</p>
+  <p><strong>Department:</strong> {{ t.department }}</p>
+  
+  <p><strong>Priority:</strong> {{ t.priority }}</p>
+  <p><strong>Status:</strong> {{ t.status }}</p>
+
+  @if(t.status === 'Open'){
+    <button (click) = "data.toggleStatus(t.id)">Resolve Ticket</button>
+  }
+  @else{
+    <button (click) = "data.toggleStatus(t.id)">Open Ticket</button>
+  }
+}
+@else{
+    <p>Ticket not found.</p>
+}
