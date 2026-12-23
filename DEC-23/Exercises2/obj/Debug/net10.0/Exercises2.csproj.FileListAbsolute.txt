@@ -1,0 +1,16 @@
+C:\Users\anura\source\repos\ConsoleApp1\Exercises2\bin\Debug\net10.0\Exercises2.exe
+C:\Users\anura\source\repos\ConsoleApp1\Exercises2\bin\Debug\net10.0\Exercises2.deps.json
+C:\Users\anura\source\repos\ConsoleApp1\Exercises2\bin\Debug\net10.0\Exercises2.runtimeconfig.json
+C:\Users\anura\source\repos\ConsoleApp1\Exercises2\bin\Debug\net10.0\Exercises2.runtimeconfig.dev.json
+C:\Users\anura\source\repos\ConsoleApp1\Exercises2\bin\Debug\net10.0\Exercises2.dll
+C:\Users\anura\source\repos\ConsoleApp1\Exercises2\bin\Debug\net10.0\Exercises2.pdb
+C:\Users\anura\source\repos\ConsoleApp1\Exercises2\obj\Debug\net10.0\Exercises2.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\anura\source\repos\ConsoleApp1\Exercises2\obj\Debug\net10.0\Exercises2.AssemblyInfoInputs.cache
+C:\Users\anura\source\repos\ConsoleApp1\Exercises2\obj\Debug\net10.0\Exercises2.AssemblyInfo.cs
+C:\Users\anura\source\repos\ConsoleApp1\Exercises2\obj\Debug\net10.0\Exercises2.csproj.CoreCompileInputs.cache
+C:\Users\anura\source\repos\ConsoleApp1\Exercises2\obj\Debug\net10.0\Exercises2.dll
+C:\Users\anura\source\repos\ConsoleApp1\Exercises2\obj\Debug\net10.0\refint\Exercises2.dll
+C:\Users\anura\source\repos\ConsoleApp1\Exercises2\obj\Debug\net10.0\Exercises2.pdb
+C:\Users\anura\source\repos\ConsoleApp1\Exercises2\obj\Debug\net10.0\Exercises2.genruntimeconfig.cache
+C:\Users\anura\source\repos\ConsoleApp1\Exercises2\obj\Debug\net10.0\ref\Exercises2.dll
+C:\Users\anura\source\repos\ConsoleApp1\Exercises2\obj\Debug\net10.0\Exercises2.csproj.Up2Date
