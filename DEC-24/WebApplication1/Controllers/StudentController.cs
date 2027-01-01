@@ -33,16 +33,27 @@ namespace WebApplication1.Controllers
 
 
             //4.
-            List<string> students = new List<string>
-            {
-                "Rahul",
-                "Priya",
-                "Amit",
-                "Sneha"
-            };
+            // List<string> students = new List<string>
+            // {
+            //     "Rahul",
+            //     "Priya",
+            //     "Amit",
+            //     "Sneha"
+            // };
 
-            ViewBag.Students = students;
+            // ViewBag.Students = students;
+            // return View();
 
+            //5.
+            ViewData["Name"] = "Rahul";
+            ViewBag.Course = "C#";
+            TempData["Message"] = "Student registered successfully";
+
+            return RedirectToAction("Details");
+        }
+
+        public IActionResult Details()
+        {
             return View();
         }
 

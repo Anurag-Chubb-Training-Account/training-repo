@@ -1,0 +1,36 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.0.0.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "JwtDemo", "JwtDemo\JwtDemo.csproj", "{2C4E8151-24F8-42AB-9C68-11D921BC5437}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryADO", "LibraryADO\LibraryADO.csproj", "{2A122849-8CB4-4A9E-B9D8-996FD824A692}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryDapper", "LibraryDapper\LibraryDapper.csproj", "{77173F2B-D360-4750-93FD-222DEF9E2629}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2C4E8151-24F8-42AB-9C68-11D921BC5437}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2C4E8151-24F8-42AB-9C68-11D921BC5437}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2C4E8151-24F8-42AB-9C68-11D921BC5437}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2C4E8151-24F8-42AB-9C68-11D921BC5437}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2A122849-8CB4-4A9E-B9D8-996FD824A692}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2A122849-8CB4-4A9E-B9D8-996FD824A692}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2A122849-8CB4-4A9E-B9D8-996FD824A692}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2A122849-8CB4-4A9E-B9D8-996FD824A692}.Release|Any CPU.Build.0 = Release|Any CPU
+		{77173F2B-D360-4750-93FD-222DEF9E2629}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{77173F2B-D360-4750-93FD-222DEF9E2629}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{77173F2B-D360-4750-93FD-222DEF9E2629}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{77173F2B-D360-4750-93FD-222DEF9E2629}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {05AF2D71-DFA1-4593-96BD-549F7EE2B069}
+	EndGlobalSection
+EndGlobal
